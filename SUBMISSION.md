@@ -94,7 +94,10 @@ answered — in one place, with the person who can answer them.
 > 5. Run the unit tests: `npm test` (18 tests, all passing).
 > 6. Delete the "Loose Ends demo" project when you're done.
 
-**Repo:** (public GitHub URL — fill in after the repo is created under Vexor)
+**Repo:** https://github.com/VexorHQ/loose-ends (public)
+
+**Installation link (Distribution → Sharing with anyone, Jira):**
+https://developer.atlassian.com/console/install/5e2db530-f723-4d8b-9891-17c78bcc04a3?signature=AYABeL0zEheMsv6FIX0KjnFym44AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBT6c2MxHbPZVBL4m2u%2Fm1xwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJCw3iwCzQWLsZ6SFwIBEIA7UbwXEYRZSTNr3IPcu7G8lsW5KcIZj6GPP9BeQ5q7vbFzfDICWx%2BDKp2j4nOsBm537aWCNuit%2BbVLWUsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF4H0h4chqMdPKWLJ8uiSoUAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMI%2BQ0pr5TfJysFrZtAgEQgDvK9WuVb0%2FTjixYHeu7J3OXumnwQFR%2FXdmbl5GAIieG3LgLjlY0yGOhqtuX%2B6Ens2jhaCKGBs1FQkzqaQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAVVclbUn6lwt4MhLwGUKXMwAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAz3tIuQLDQ5VLpmk3kCARCAO6xgeE%2BLJBkpASUX%2BPsB2IQABoPCFknkmcIpEawhrcv8uY7vKMeihRXY4ktsum6GY8SL4O5GFtqyS693AgAAAAAMAAAQAAAAAAAAAAAAAAAAAHP2wznjj9c4O97Ic5%2FrpbL%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJFZPeCfq3BGzxUISY5UCf%2Bzz0Pvcncszg09C7bjQKhlKLVNZuzmaX9wbTQ1vFfPPzSh6%2FYPaV9GTIDHru4qtFSdxE%3D&product=jira
 
 **Demo video:** (public YouTube link — fill in after recording; under 5 minutes)
 
@@ -117,11 +120,11 @@ like a press release, redo it in plainer words.
 
 ## Pre-submit checklist
 
-- [ ] `forge register` done — real app id in `manifest.yml` (currently a placeholder)
-- [ ] `forge deploy -e production` done
-- [ ] Installation link created (Distribution → Sharing, Jira, NOT "Sharing within organization")
-- [ ] App installed on a demo Jira site with the seeded project
+- [x] `forge register` done — real app id in `manifest.yml` (currently a placeholder)
+- [x] `forge deploy -e production` done
+- [x] Installation link created (Distribution → Sharing, Jira, NOT "Sharing within organization")
+- [x] App installed on a demo Jira site with the seeded project
 - [ ] Demo video recorded, uploaded to YouTube (public), link in the form
-- [ ] Repo public on GitHub under Vexor, with README + `skill.md` + LICENSE
+- [x] Repo public on GitHub under Vexor, with README + `skill.md` + LICENSE
 - [ ] Devpost form filled from this file, category + bonuses selected
 - [ ] Parent confirmed; Vexor said yes to submitting
