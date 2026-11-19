@@ -82,7 +82,7 @@ export async function getProjectIssues(projectKey, maxResults = 50) {
   const res = await api
     .asUser()
     .requestJira(
-      route`/rest/api/3/search/jql?jql=${encodeURIComponent(jql)}&fields=${ISSUE_FIELDS}&maxResults=${maxResults}`
+      route`/rest/api/3/search/jql?jql=${jql}&fields=${ISSUE_FIELDS}&maxResults=${maxResults}`
     );
   const page = await readJson(res, `search project ${projectKey}`);
   return (page.issues || []).map(normalizeIssue);
@@ -93,7 +93,7 @@ export async function searchIssues(jql, maxResults = 20) {
   const res = await api
     .asUser()
     .requestJira(
-      route`/rest/api/3/search/jql?jql=${encodeURIComponent(jql)}&fields=${ISSUE_FIELDS}&maxResults=${maxResults}`
+      route`/rest/api/3/search/jql?jql=${jql}&fields=${ISSUE_FIELDS}&maxResults=${maxResults}`
     );
   const page = await readJson(res, "search issues");
   return (page.issues || []).map(normalizeIssue);
@@ -104,7 +104,7 @@ export async function searchIssues(jql, maxResults = 20) {
 export async function findPerson(text) {
   const res = await api
     .asUser()
-    .requestJira(route`/rest/api/3/user/search?query=${encodeURIComponent(text)}&maxResults=5`);
+    .requestJira(route`/rest/api/3/user/search?query=${text}&maxResults=5`);
   const users = (await readJson(res, "search users")).filter(
     (u) => u.accountType === "atlassian" && u.active
   );
