@@ -1,0 +1,1 @@
+{"dependencies":{"@forge/api":"^8.4.0","@forge/bridge":"^4.5.0","@forge/kvs":"^2.1.2","@forge/react":"^11.3.0","@forge/resolver":"^1.6.0"},"description":"Finds the questions and blockers in Jira comments that never got an answer.","license":"Apache-2.0","main":"src/index.js","name":"loose-ends","scripts":{"test":"node --test tests/logic.test.js"},"version":"1.0.0"}

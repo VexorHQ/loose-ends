@@ -1,0 +1,155 @@
+modules:
+  jira:projectPage:
+    - key: loose-ends-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Loose Ends
+      icon: https://developer.atlassian.com/platform/forge/images/icons/list-icon.svg
+  jira:issuePanel:
+    - key: loose-ends-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Loose Ends
+      icon: https://developer.atlassian.com/platform/forge/images/icons/list-icon.svg
+  rovo:agent:
+    - key: loose-ends-agent
+      name: Loose Ends
+      description: Finds the questions and blockers in Jira comments that never got an answer, and says who can answer them.
+      prompt: resource:agent-prompt;agent-prompt.md
+      conversationStarters:
+        - What questions are waiting for an answer?
+        - What's waiting on me?
+        - Who can answer the question on this issue?
+      actions:
+        - list-loose-ends
+        - question-detail
+        - who-can-answer
+        - resolve-loose-end
+      skills:
+        - loose-ends-triage
+  rovo:skill:
+    - key: loose-ends-triage
+      source:
+        dir: skills/loose-ends-triage
+      dependencies:
+        tools:
+          - list-loose-ends
+          - question-detail
+          - who-can-answer
+          - resolve-loose-end
+  action:
+    - key: list-loose-ends
+      name: List loose ends
+      function: listLooseEnds
+      actionVerb: GET
+      description: |
+        Lists the open questions and blockers in a Jira project's comments — the
+        loose ends nobody has answered yet. Use it for "what questions are waiting
+        for an answer", "what's stuck in this project", or "what's waiting on me".
+        A loose end is open when nobody but the person who asked has replied to it.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: The Jira project key, for example PROJ. Leave empty to use the project on screen.
+        assignee:
+          title: Waiting on
+          type: string
+          required: false
+          description: Only show loose ends whose question was asked by, or is waiting on, this person. A name or an email. Leave empty for everyone.
+        maxResults:
+          title: Max results
+          type: integer
+          required: false
+          description: How many loose ends to return at most. Defaults to 25.
+    - key: question-detail
+      name: Loose end detail
+      function: questionDetail
+      actionVerb: GET
+      description: |
+        Full context for one loose end: the question or blocker text, who asked it
+        and when, the issue it's on, the comments around it, and whether anyone has
+        replied since. Use it when the user asks about one specific question.
+      inputs:
+        looseEndId:
+          title: Loose end id
+          type: string
+          required: true
+          description: The id of the loose end, as returned by list-loose-ends.
+    - key: who-can-answer
+      name: Who can answer this
+      function: whoCanAnswer
+      actionVerb: GET
+      description: |
+        Says who is most likely able to answer one loose end, from the people
+        around the work: the issue's assignee, people who commented on it, and
+        people who finished similar work. Use it for "who can answer this" or
+        "who should I ask about this".
+      inputs:
+        looseEndId:
+          title: Loose end id
+          type: string
+          required: true
+          description: The id of the loose end, as returned by list-loose-ends.
+    - key: resolve-loose-end
+      name: Resolve a loose end
+      function: resolveLooseEnd
+      actionVerb: UPDATE
+      description: |
+        Marks a loose end answered, not-a-question, or ignored, so it leaves the
+        open list. Only use it when the user says so — never mark things resolved
+        on your own.
+      inputs:
+        looseEndId:
+          title: Loose end id
+          type: string
+          required: true
+          description: The id of the loose end, as returned by list-loose-ends.
+        resolution:
+          title: Resolution
+          type: string
+          required: true
+          description: One of "answered", "not-a-question", or "ignored".
+  rovo:mcp:
+    - key: loose-ends-mcp
+      name: Loose Ends MCP
+      tools:
+        - list-loose-ends
+        - question-detail
+        - who-can-answer
+        - resolve-loose-end
+  function:
+    - key: listLooseEnds
+      handler: index.listLooseEnds
+    - key: questionDetail
+      handler: index.questionDetail
+    - key: whoCanAnswer
+      handler: index.whoCanAnswer
+    - key: resolveLooseEnd
+      handler: index.resolveLooseEnd
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: agent-prompt
+    path: prompts
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:graph:issue:jira
+    - read:graph:issue-status:jira
+    - read:graph:issue-comment:jira
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
