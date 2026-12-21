@@ -154,8 +154,23 @@ export function findLooseEnds(issue, comments, resolutions = {}, now = new Date(
 
   // Oldest waiting first — the point of the board is to see what's been stuck
   // the longest, not what just arrived.
-  ends.sort((a, b) => b.waitingDays - a.waitingDays);
-  return ends;
+  return sortOldestFirst(ends);
+}
+
+// Oldest waiting first, across issues as well as within one. findLooseEnds
+// sorts a single issue's ends; scanProject concatenates issues in
+// most-recently-updated order, so the board must re-sort the merged list or
+// it ends up newest-first. Sort by the exact askedAt time — waitingDays is
+// rounded to a tenth of a day, which ties ends asked hours apart. Ends with
+// an unparseable askedAt sink to the bottom instead of breaking the sort.
+export function sortOldestFirst(ends) {
+  const askedMs = (e) => {
+    const ms = Date.parse(e && e.askedAt);
+    return Number.isFinite(ms) ? ms : Number.POSITIVE_INFINITY;
+  };
+  return [...(ends || [])].sort(
+    (a, b) => askedMs(a) - askedMs(b) || (b.waitingDays || 0) - (a.waitingDays || 0)
+  );
 }
 
 export function summarizeLooseEnds(ends) {

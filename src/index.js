@@ -7,7 +7,7 @@
 import Resolver from "@forge/resolver";
 import { getIssue, getComments, getProjectIssues, searchIssues, findPerson, personName } from "./jira.js";
 import { twgAll, Q, userAri, workItemAri } from "./twg.js";
-import { adfToText, findLooseEnds, summarizeLooseEnds, rankAnswerers } from "./logic.js";
+import { adfToText, findLooseEnds, sortOldestFirst, summarizeLooseEnds, rankAnswerers } from "./logic.js";
 import { getResolutions, setResolution } from "./store.js";
 
 const log = (event, data) => console.log(JSON.stringify({ looseEnds: event, ...data }));
@@ -37,7 +37,9 @@ async function scanProject(projectKey, maxIssues = 25) {
     allEnds.push(...findLooseEnds(issue, comments, resolutions));
   }
 
-  const open = allEnds.filter((e) => e.status === "open");
+  // Issues arrive most-recently-updated first; the board is oldest-waiting
+  // first (as the demo video shows), so re-sort the merged list.
+  const open = sortOldestFirst(allEnds.filter((e) => e.status === "open"));
   return { ends: open, summary: summarizeLooseEnds(allEnds), notes };
 }
 

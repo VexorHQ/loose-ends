@@ -9,6 +9,7 @@ import {
   waitingDays,
   snippet,
   findLooseEnds,
+  sortOldestFirst,
   summarizeLooseEnds,
   rankAnswerers,
 } from "../src/logic.js";
@@ -175,6 +176,37 @@ describe("findLooseEnds", () => {
     assert.equal(s.blockers, 1);
     assert.equal(s.oldestWaitingDays, 10);
     assert.equal(s.waitingOver7Days, 1);
+  });
+});
+
+describe("sortOldestFirst", () => {
+  it("orders ends merged from several issues oldest first, not issue order", () => {
+    // scanProject concatenates issues most-recently-updated first, so a
+    // newer end from a fresh issue can precede an older end from a stale
+    // one. The board must still show the longest-waiting end first.
+    const merged = [
+      { id: "NEW-2:1", askedAt: daysAgo(1), waitingDays: 1 },
+      { id: "OLD-1:1", askedAt: daysAgo(10), waitingDays: 10 },
+      { id: "MID-3:1", askedAt: daysAgo(5), waitingDays: 5 },
+    ];
+    assert.deepEqual(
+      sortOldestFirst(merged).map((e) => e.id),
+      ["OLD-1:1", "MID-3:1", "NEW-2:1"]
+    );
+    // Input order is left alone.
+    assert.equal(merged[0].id, "NEW-2:1");
+  });
+
+  it("breaks same-day ties by exact askedAt and sinks unparseable dates", () => {
+    const ends = [
+      { id: "B:1", askedAt: "2026-11-19T10:00:00Z", waitingDays: 0.1 },
+      { id: "A:1", askedAt: "2026-11-19T08:00:00Z", waitingDays: 0.1 },
+      { id: "C:1", askedAt: null, waitingDays: 0 },
+    ];
+    assert.deepEqual(
+      sortOldestFirst(ends).map((e) => e.id),
+      ["A:1", "B:1", "C:1"]
+    );
   });
 });
 
